@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TurtleID Docs</title>
+  <meta name="description" content="Install TurtleID, run it on an Android tablet, and add your own matching method.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID<small>Shell pattern re-identification</small></span></a>
+    <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="turtle.html">The turtle</a>
+        <a href="research.html">Research</a>
+        <a href="app.html">The app</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="publications.html">Publications</a>
+        <a href="about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm btn-github" href="https://github.com/keoramets/TurtleID"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Documentation">
+    <details open><summary>Documentation sections</summary>
+    <h4>Start here</h4><a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#run">Run on a tablet</a><h4>Using the app</h4><a href="#first-observation">Your first observation</a><a href="#review">Reviewing matches</a><a href="#export">Exporting data</a><h4>For developers</h4><a href="#structure">Project structure</a><a href="#data-model">Data model</a><a href="#matching">Adding a matching method</a><a href="#build">Building an APK</a><h4>Help</h4><a href="#commands">Command reference</a><a href="#troubleshooting">Troubleshooting</a><a href="#guide">Step-by-step build guide</a>
+    </details>
+  </aside>
+
+  <article class="article">
+    <section id="overview">
+      <span class="eyebrow">Documentation</span>
+      <h1>Getting started with TurtleID</h1>
+      <p class="lede">Install the app on your computer, run it on an Android tablet or phone with Expo Go, and record your first turtle. No previous React Native experience needed.</p>
+      <div class="callout"><b>New to coding?</b><p>The <a href="guide/index.html">step-by-step build guide</a> rebuilds the whole app from an empty folder in 28 steps and explains every file. Start there if you want to understand how it works.</p></div>
+    </section>
+
+    <section id="requirements">
+      <h2>Requirements</h2>
+      <p>You need a computer for the code and an Android device to run the app. The setup below is written for Windows; macOS and Linux work the same way.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Tool</th><th>Why</th><th>Where to get it</th></tr></thead>
+        <tbody>
+          <tr><td>Visual Studio Code</td><td>The editor you write code in</td><td><a href="https://code.visualstudio.com">code.visualstudio.com</a></td></tr>
+          <tr><td>Node.js LTS, version 22 or newer</td><td>Runs the Expo tools</td><td><a href="https://nodejs.org">nodejs.org</a></td></tr>
+          <tr><td>Git</td><td>Downloads the code and saves versions</td><td><a href="https://git-scm.com">git-scm.com</a></td></tr>
+          <tr><td>Expo Go, on the Android device</td><td>Runs the app while you develop</td><td>Google Play Store</td></tr>
+        </tbody>
+      </table></div>
+      <p>Useful VS Code extensions: <b>Expo Tools</b>, <b>ESLint</b> and <b>Prettier</b>. Check that Node works by opening a terminal and typing <code>node -v</code>. You should see something like <code>v22.x.x</code>.</p>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p>Download the code from GitHub and install its libraries. In a terminal:</p>
+      <div class="code"><pre><code>git clone https://github.com/keoramets/TurtleID.git
+cd TurtleID
+npm install</code></pre></div>
+      <p>No Git? On the GitHub page choose <b>Code</b>, then <b>Download ZIP</b>, unzip it, and open the folder in VS Code with <b>File, Open Folder</b>. Then run <code>npm install</code> in the VS Code terminal.</p>
+      <p><code>npm install</code> downloads the libraries. You only need it the first time, or after adding a library.</p>
+    </section>
+
+    <section id="run">
+      <h2>Run on a tablet</h2>
+      <ol>
+        <li>Connect the tablet and the computer to the <b>same Wi-Fi</b>.</li>
+        <li>Start the development server: <div class="code"><pre><code>npx expo start</code></pre></div></li>
+        <li>A QR code appears in the terminal. Open <b>Expo Go</b> on the tablet, tap <b>Scan QR code</b>, and point it at the screen.</li>
+        <li>Save any file in VS Code and the tablet updates within a second or two.</li>
+      </ol>
+      <div class="callout warn"><b>QR code will not connect?</b><p>College and campus Wi-Fi often blocks devices from talking to each other. Use a tunnel instead. The first time, it asks to install <code>@expo/ngrok</code>; type <code>y</code>.</p><div class="code"><pre><code>npx expo start --tunnel</code></pre></div></div>
+      <p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal to stop the server.</p>
+    </section>
+
+    <section id="first-observation">
+      <h2>Your first observation</h2>
+      <ol>
+        <li>On the <b>Home</b> screen, tap <b>New observation</b>.</li>
+        <li>Tap <b>Take photo</b> or <b>From gallery</b>, then pick the side of the shell: carapace (top), plastron (bottom), left or right.</li>
+        <li>Check <b>When and where</b>. Date and time fill in by themselves, and GPS is requested. If there is no signal, type a place name.</li>
+        <li>Add any notes, then tap <b>Save and find matches</b>.</li>
+      </ol>
+      <div class="callout warn"><b>Protect turtle locations</b><p>Eastern box turtles are vulnerable to collection. Do not share exact GPS coordinates or photos with location data publicly. Ask the site owner or your supervisor what may be shared.</p></div>
+    </section>
+
+    <section id="review">
+      <h2>Reviewing matches</h2>
+      <p>The <b>Review matches</b> screen shows the new photo and the possible matches. You always make the decision:</p>
+      <ul>
+        <li><b>This is it</b>: the photo is added to that turtle's encounter history.</li>
+        <li><b>Register new turtle</b>: give it a name or label and an optional field code, such as 107.</li>
+        <li><b>Not sure, decide later</b>: the observation is kept as unresolved and appears under <b>Needs review</b> on the Home screen.</li>
+      </ul>
+      <p>When matching models arrive, each candidate will show a similarity score. A high score is not a probability that it is the same turtle, so always compare the shells yourself.</p>
+    </section>
+
+    <section id="export">
+      <h2>Exporting data</h2>
+      <p>Open <b>Settings and export</b> and tap <b>Export observations (CSV)</b>. The Android share menu opens, so you can send the file by email, save it to Drive, or copy it to a USB drive. The CSV opens in Excel or Google Sheets.</p>
+      <p>Everything is stored on the device only: a SQLite file named <code>turtleid.db</code> and a private <code>photos</code> folder. Uninstalling the app deletes them, so export regularly.</p>
+    </section>
+
+    <section id="structure">
+      <h2>Project structure</h2>
+      <p>Screens never write SQL themselves. They call simple functions in <code>database.js</code>, so all the SQL lives in one place.</p>
+      <div class="code"><pre class="tree">TurtleID/
+  App.js                 <span class="c">opens the database and lists the screens</span>
+  app.json               <span class="c">app name, icon, permissions</span>
+  src/
+    theme.js             <span class="c">colors and sizes</span>
+    database/
+      database.js        <span class="c">all the SQL: tables and functions like getAllTurtles()</span>
+    screens/
+      HomeScreen.js            <span class="c">turtle list and Needs review</span>
+      NewObservationScreen.js  <span class="c">photo, shell side, GPS, notes</span>
+      MatchReviewScreen.js     <span class="c">This is it / new turtle / not sure</span>
+      TurtleProfileScreen.js   <span class="c">details and encounter history</span>
+      SettingsScreen.js        <span class="c">matching method and CSV export</span>
+    components/          <span class="c">buttons, cards, text boxes</span>
+    helpers/             <span class="c">photos, GPS, dates, CSV export, matching</span>
+  guide/                 <span class="c">the step-by-step build guide (open index.html)</span></pre></div>
+    </section>
+
+    <section id="data-model">
+      <h2>Data model</h2>
+      <p>Four tables. A verified identity (a confirmed observation) is kept separate from what a model suggested (a prediction), so the research can measure how often the model was right.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Table</th><th>One row per</th><th>Key columns</th></tr></thead>
+        <tbody>
+          <tr><td><code>turtles</code></td><td>Individual turtle</td><td><code>label</code>, <code>field_code</code>, <code>sex</code>, <code>notes</code></td></tr>
+          <tr><td><code>observations</code></td><td>Photo taken in the field</td><td><code>turtle_id</code>, <code>photo_uri</code>, <code>shell_view</code>, <code>observed_at</code>, <code>latitude</code>, <code>longitude</code>, <code>location_source</code>, <code>status</code>, <code>model_id</code></td></tr>
+          <tr><td><code>ml_models</code></td><td>Matching method</td><td><code>name</code>, <code>version</code>, <code>method</code>, <code>is_active</code></td></tr>
+          <tr><td><code>predictions</code></td><td>Candidate a model suggested</td><td><code>observation_id</code>, <code>candidate_turtle_id</code>, <code>rank</code>, <code>score</code>, <code>inference_ms</code>, <code>human_decision</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>An observation's <code>status</code> is one of <code>pending</code>, <code>confirmed</code>, <code>new_turtle</code> or <code>unresolved</code>.</p>
+    </section>
+
+    <section id="matching">
+      <h2>Adding a matching method</h2>
+      <p>All matching happens in one function. Keep its inputs and its return shape the same, and the screens will work with any method.</p>
+      <div class="code"><pre><code><span class="c">// src/helpers/matching.js</span>
+export async function findCandidates(db, observation, model) {
+  const startTime = Date.now();
+
+  <span class="c">// 1. Load the reference turtles and their photos or embeddings.</span>
+  <span class="c">// 2. Compare them with observation.photo_uri using your method.</span>
+  <span class="c">// 3. Return the best first, with a similarity score.</span>
+  const candidates = [
+    { turtle: { id: 4, label: 'Shelly' }, score: 0.87 },
+    { turtle: { id: 9, label: 'Maple' },  score: 0.61 },
+  ];
+
+  return { candidates: candidates, inferenceMs: Date.now() - startTime };
+}</code></pre></div>
+      <ul>
+        <li>Return candidates <b>best first</b>. Use <code>score: null</code> when your method has no score.</li>
+        <li>Return <code>inferenceMs</code> so the research can compare speed between methods.</li>
+        <li>Add a row for your method in the <code>ml_models</code> starting list in <code>database.js</code>, so it appears in Settings.</li>
+      </ul>
+    </section>
+
+    <section id="build">
+      <h2>Building an APK</h2>
+      <p>Expo Go is enough while the app uses Manual review. Native machine-learning libraries such as ONNX Runtime need a <b>development build</b>, which you make with either of these:</p>
+      <div class="code"><pre><code>npx expo run:android      <span class="c"># builds on your computer (needs Android Studio)</span>
+npx eas build -p android   <span class="c"># builds in Expo's cloud service</span></code></pre></div>
+      <p><span class="todo"><b>Fill in:</b> when a release exists, add the download link for the APK from GitHub Releases here.</span></p>
+    </section>
+
+    <section id="commands">
+      <h2>Command reference</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>npx expo start</code></td><td>Start the app and show the QR code</td></tr>
+          <tr><td><code>npx expo start --tunnel</code></td><td>Same, but works across blocked Wi-Fi</td></tr>
+          <tr><td><code>npx expo start -c</code></td><td>Start with a cleared cache, which fixes many odd errors</td></tr>
+          <tr><td><code>npx expo install &lt;name&gt;</code></td><td>Add a library in the version that fits this Expo SDK</td></tr>
+          <tr><td><code>npx expo-doctor</code></td><td>Check the project for common problems</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <h3>The tablet says it cannot connect</h3>
+      <p>Make sure both devices are on the same network, or use <code>npx expo start --tunnel</code>.</p>
+      <h3>Red error screen after changing a file</h3>
+      <p>Read the first line of the error; it names the file and line. Undo your last change, save, and try again. If it still fails, restart with <code>npx expo start -c</code>.</p>
+      <h3>GPS shows nothing</h3>
+      <p>Allow location for Expo Go in Android settings, step outside, and tap <b>Get GPS again</b>. You can always type a place name instead.</p>
+      <h3>Something else</h3>
+      <p>Search the <a href="https://github.com/keoramets/TurtleID/issues">GitHub issues</a>, or open a new one with your device, Android version and the exact error text.</p>
+    </section>
+
+    <section id="guide">
+      <h2>Step-by-step build guide</h2>
+      <p>The guide rebuilds TurtleID from an empty folder in 28 steps: setting up the tools, the database, each screen, GPS, photos and CSV export. Each step shows the full code with an explanation and marks your progress as you go.</p>
+      <a class="btn btn-primary" href="guide/index.html" style="justify-self:start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 21V5M8 7h7"/></svg> Open the build guide</a>
+    </section>
+  </article>
+
+  <aside class="docs-toc" aria-label="On this page"><h4>On this page</h4><a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#run">Run on a tablet</a><a href="#first-observation">Your first observation</a><a href="#review">Reviewing matches</a><a href="#export">Exporting data</a><a href="#structure">Project structure</a><a href="#data-model">Data model</a><a href="#matching">Adding a matching method</a><a href="#build">Building an APK</a><a href="#commands">Command reference</a><a href="#troubleshooting">Troubleshooting</a><a href="#guide">Step-by-step build guide</a></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID</span></a>
+      <p class="muted small" style="margin-top:12px;max-width:40ch">Open-source research software for recognising individual eastern box turtles from photographs of their shells, offline, on an Android device.</p>
+    </div>
+    <div>
+      <h4>Software</h4>
+      <ul>
+        <li><a href="app.html">Using the app</a></li>
+        <li><a href="docs.html">Getting started</a></li>
+        <li><a href="guide/index.html">Build guide</a></li>
+        <li><a href="https://github.com/keoramets/TurtleID">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Research</h4>
+      <ul>
+        <li><a href="turtle.html">The eastern box turtle</a></li>
+        <li><a href="research.html">Questions and methods</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="publications.html#reading">Reading list</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="about.html">People and sponsor</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="contribute.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fine">
+      <span>TurtleID is a student research project at Franklin College, Indiana, supported by the Digital Fluency program through the AI Student Research Fellows.</span>
+      <span>Code released under the <a href="contribute.html#license">open-source licence</a> in the repository.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

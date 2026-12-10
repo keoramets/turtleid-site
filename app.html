@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Using TurtleID</title>
+  <meta name="description" content="A screen-by-screen walkthrough of the TurtleID field app with step-by-step instructions.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID<small>Shell pattern re-identification</small></span></a>
+    <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="turtle.html">The turtle</a>
+        <a href="research.html">Research</a>
+        <a href="app.html" aria-current="page">The app</a>
+        <a href="docs.html">Docs</a>
+        <a href="publications.html">Publications</a>
+        <a href="about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm btn-github" href="https://github.com/keoramets/TurtleID"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">The app</span>
+    <h1>Using TurtleID in the field</h1>
+    <p class="lede">TurtleID is a small Android app for recording eastern box turtle encounters. It works offline on a phone or tablet. This page walks through every screen, what each part does, and the steps to follow.</p>
+    <div class="screen-tabs" aria-label="Screens">
+      <a href="#home">Home</a><a href="#new-observation">New observation</a><a href="#match-review">Review matches</a><a href="#turtle-profile">Turtle profile</a><a href="#settings">Settings</a><a href="#in-use">In use</a><a href="#install">Install</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The workflow</span>
+      <h2>One encounter, four steps</h2>
+    </div>
+    <ol class="flow">
+      <li><h3>Photograph</h3><p>Take a photo of the shell. Date, time and GPS are recorded for you.</p></li>
+      <li><h3>Compare</h3><p>The app lists the turtles already stored on the device.</p></li>
+      <li><h3>Decide</h3><p>Confirm a match, register a new turtle, or decide later.</p></li>
+      <li><h3>Export</h3><p>Send all observations as a spreadsheet for analysis.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    
+<div class="screen-block" id="home">
+  <div class="screen-intro">
+    <div class="prose"><span class="eyebrow">Screen: Home</span><h2>Your turtles at a glance</h2><p>The Home screen is where every visit starts. It lists all known turtles, newest sighting first, and keeps a queue of photos still waiting for a decision.</p></div>
+    <div class="prose"><h3>Steps</h3><ol class="steps"><li><span>Open TurtleID. No sign-in or internet connection is needed.</span></li><li><span>Check <b>Needs review</b> for any photos left from your last visit.</span></li><li><span>Tap <b>New observation</b> when you find a turtle.</span></li></ol></div>
+  </div>
+  <figure class="zoomfig "><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="tablet"><div class="zf-media"><img src="assets/screens/home.jpg" alt="TurtleID Home screen" width="1000" height="1475"><span class="zf-mark" data-fx="0.5" style="left:2%;top:9.7%;width:96%;height:4.1%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:18.1%;width:36%;height:12.2%"><b>2</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:34.7%;width:96%;height:3.9%"><b>3</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:39.7%;width:96%;height:11.5%"><b>4</b></span></div></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>Start an observation</h4><p>Every field encounter begins with this button.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>Needs review</h4><p>Photos you marked Not sure, or have not reviewed yet, wait here so none are forgotten.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>Search</h4><p>Find a turtle by its name or field code, such as 107.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">4</span></div><div><h4>Turtle cards</h4><p>Latest photo, field code, number of sightings and the last date seen. Tap a card to open the turtle's profile.</p></div></li></ol></div><figcaption><b>Home screen.</b> Drawn from the app's layout with example turtles.</figcaption></figure>
+</div>
+<div class="screen-block" id="new-observation">
+  <div class="screen-intro">
+    <div class="prose"><span class="eyebrow">Screen: New observation</span><h2>Record an encounter</h2><p>This screen captures everything about one encounter in four short sections, top to bottom.</p></div>
+    <div class="prose"><h3>Steps</h3><ol class="steps"><li><span>Tap <b>Take photo</b>, or <b>From gallery</b> for a photo you already took.</span></li><li><span>Choose which side of the shell the photo shows.</span></li><li><span>Check the date, time and GPS. Type a place name if GPS is missing.</span></li><li><span>Add notes, for example where the turtle was or any injuries.</span></li><li><span>Tap <b>Save and find matches</b>.</span></li></ol></div>
+  </div>
+  <figure class="zoomfig "><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="tablet"><div class="zf-media"><img src="assets/screens/new-observation.jpg" alt="TurtleID New observation screen" width="1000" height="1475"><span class="zf-mark" data-fx="0" style="left:26%;top:12.2%;width:48%;height:30.5%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:52.9%;width:74%;height:3.3%"><b>2</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:62.6%;width:42%;height:1.8%"><b>3</b></span><span class="zf-mark" data-fx="0.5" style="left:2%;top:90.4%;width:96%;height:4.1%"><b>4</b></span></div></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>Shell photo</h4><p>Take a photo or import one. Fill the frame with the shell, from directly above, in even light.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>Which side?</h4><p>Choose carapace (top), plastron (bottom), left or right. The research compares methods for each view.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>Automatic GPS</h4><p>Date, time and GPS fill in by themselves. With no signal, type a place name instead.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">4</span></div><div><h4>Save and find matches</h4><p>Saves the photo and details on the device, then opens Review matches.</p></div></li></ol></div><figcaption><b>New observation screen.</b> Drawn from the app's layout with example turtles.</figcaption></figure>
+</div>
+<div class="screen-block" id="match-review">
+  <div class="screen-intro">
+    <div class="prose"><span class="eyebrow">Screen: Review matches</span><h2>Decide which turtle it is</h2><p>The app lists known turtles that might match. You compare the shells and make the call. The app never decides on its own.</p></div>
+    <div class="prose"><h3>Steps</h3><ol class="steps"><li><span>Look at the new photo at the top.</span></li><li><span>Scroll through the possible matches and compare the shell patterns.</span></li><li><span>Tap <b>This is it</b> on the right turtle, or <b>Register new turtle</b> and give it a name and field code.</span></li><li><span>Not sure? Tap <b>Not sure, decide later</b>. You can come back from the Home screen.</span></li></ol></div>
+  </div>
+  <figure class="zoomfig "><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="tablet"><div class="zf-media"><img src="assets/screens/match-review.jpg" alt="TurtleID Review matches screen" width="1000" height="1475"><span class="zf-mark" data-fx="0" style="left:2%;top:37.3%;width:42%;height:1.6%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:39.4%;width:96%;height:5.1%"><b>2</b></span><span class="zf-mark" data-fx="0" style="left:19%;top:58.8%;width:32%;height:2.4%"><b>3</b></span><span class="zf-mark" data-fx="0.5" style="left:19%;top:61.4%;width:77%;height:4.3%"><b>4</b></span></div></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>Method and timing</h4><p>Which matching method ran and how long it took, saved for the research logs.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>When none match</h4><p>Register a new turtle, or choose Not sure, decide later to keep it in Needs review.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>Rank and score</h4><p>Candidates are listed best first. With a model installed, a similarity score appears here. It is a hint, not proof.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">4</span></div><div><h4>This is it</h4><p>Confirms the match and adds the photo to that turtle's encounter history.</p></div></li></ol></div><figcaption><b>Review matches screen.</b> Drawn from the app's layout with example turtles.</figcaption></figure>
+</div>
+<div class="screen-block" id="turtle-profile">
+  <div class="screen-intro">
+    <div class="prose"><span class="eyebrow">Screen: Turtle profile</span><h2>Every encounter in one place</h2><p>Each turtle has a profile with its details and a dated history of every photo, which is the record biologists need for long-term studies.</p></div>
+    <div class="prose"><h3>Steps</h3><ol class="steps"><li><span>Open a turtle from the Home screen.</span></li><li><span>Check its details and encounter history.</span></li><li><span>Tap <b>Edit details</b> to fix a label, field code or sex.</span></li></ol></div>
+  </div>
+  <figure class="zoomfig "><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="tablet"><div class="zf-media"><img src="assets/screens/turtle-profile.jpg" alt="TurtleID Turtle profile screen" width="1000" height="1475"><span class="zf-mark" data-fx="0" style="left:2%;top:9.2%;width:96%;height:19.2%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:32.8%;width:96%;height:9.8%"><b>2</b></span><span class="zf-mark" data-fx="0" style="left:26%;top:38.8%;width:16%;height:1.8%"><b>3</b></span></div></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>Turtle details</h4><p>Name or label, field code, sex, the date it was first added, and notes. Tap Edit details to change them.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>Encounter history</h4><p>Every photo of this turtle with date, shell side and location, newest first.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>How it was decided</h4><p>Shows whether the photo was matched to this turtle or created it as a new turtle.</p></div></li></ol></div><figcaption><b>Turtle profile screen.</b> Drawn from the app's layout with example turtles.</figcaption></figure>
+</div>
+<div class="screen-block" id="settings">
+  <div class="screen-intro">
+    <div class="prose"><span class="eyebrow">Screen: Settings</span><h2>Methods and export</h2><p>Settings controls which matching method the app uses and exports your data for analysis.</p></div>
+    <div class="prose"><h3>Steps</h3><ol class="steps"><li><span>Choose the matching method to use.</span></li><li><span>After a field day, tap <b>Export observations (CSV)</b>.</span></li><li><span>Send the file to yourself and open it in Excel or Google Sheets.</span></li></ol></div>
+  </div>
+  <figure class="zoomfig "><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="tablet"><div class="zf-media"><img src="assets/screens/settings.jpg" alt="TurtleID Settings screen" width="1000" height="1475"><span class="zf-mark" data-fx="0" style="left:2%;top:15.9%;width:96%;height:5.7%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:2%;top:28.6%;width:96%;height:5.7%"><b>2</b></span><span class="zf-mark" data-fx="0.5" style="left:2%;top:47.4%;width:96%;height:4.1%"><b>3</b></span></div></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>Matching method</h4><p>Manual review is active today. You compare shells by eye.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>Research methods</h4><p>ORB, MegaDescriptor and DINOv2 are listed but not installed yet. The experiments decide which one comes next.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>Export to CSV</h4><p>Saves all observations as a spreadsheet and opens the share menu for email, Drive or USB.</p></div></li></ol></div><figcaption><b>Settings screen.</b> Drawn from the app's layout with example turtles.</figcaption></figure>
+</div>
+    <p class="todo" style="margin-top:40px"><b>Fill in:</b> these screens are drawn from the app's code with illustrated example turtles. When you have real screenshots from the tablet, save them over the files in <code>assets/screens/</code> with the same names. The highlighted areas may need small position changes.</p>
+  </div>
+</section>
+
+<section class="section" id="in-use">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">In use</span><h2>TurtleID in the field</h2></div>
+    <div class="mosaic">
+      <figure class="photo wide"><div class="ph" style="--ar:16 / 10"><img src="assets/photos/app-in-use.jpg" alt="Recording an encounter on the tablet"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Recording an encounter on the tablet</b><code>assets/photos/app-in-use.jpg</code></div></div></figure>
+      <figure class="photo "><div class="ph" style="--ar:4 / 5"><img src="assets/photos/app-closeup.jpg" alt="Close-up of the Review matches screen in hand"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Close-up of the Review matches screen in hand</b><code>assets/photos/app-closeup.jpg</code></div></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">Scope</span>
+      <h2>Deliberately small</h2>
+      <p>Version 1 does a few things well and avoids anything that would need a server or an account. That keeps it reliable in the field and easy for students to read.</p>
+      <ul class="checks">
+        <li>Offline capture and import, with date, time and GPS or a typed location</li>
+        <li>Turtle profiles with labels, field codes and many encounters each</li>
+        <li>Human confirmation of every match, plus an unresolved state</li>
+        <li>The matching method stored with every decision, for the research logs</li>
+        <li>CSV export of all observations</li>
+      </ul>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Part</th><th>Technology</th></tr></thead>
+        <tbody>
+          <tr><td>App</td><td>Expo SDK 58, React Native, plain JavaScript</td></tr>
+          <tr><td>Database</td><td>SQLite on the device</td></tr>
+          <tr><td>Camera, GPS, files</td><td>expo-image-picker, expo-location, expo-file-system</td></tr>
+          <tr><td>Matching today</td><td>Manual review (side-by-side comparison)</td></tr>
+          <tr><td>Matching later</td><td>ORB, MegaDescriptor or DINOv2 with ONNX Runtime</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">Get the app</span>
+      <h2>Free and open source</h2>
+      <p>Download the code from GitHub and run it on an Android device with Expo Go. The docs explain every step, and the build guide teaches how the app was made.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="docs.html#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 21V5M8 7h7"/></svg> Install guide</a>
+        <a class="btn btn-ghost" href="https://github.com/keoramets/TurtleID"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> Source code</a>
+      </div>
+    </div>
+    <div class="code"><pre><code>git clone https://github.com/keoramets/TurtleID.git
+cd TurtleID
+npm install
+npx expo start</code></pre></div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID</span></a>
+      <p class="muted small" style="margin-top:12px;max-width:40ch">Open-source research software for recognising individual eastern box turtles from photographs of their shells, offline, on an Android device.</p>
+    </div>
+    <div>
+      <h4>Software</h4>
+      <ul>
+        <li><a href="app.html">Using the app</a></li>
+        <li><a href="docs.html">Getting started</a></li>
+        <li><a href="guide/index.html">Build guide</a></li>
+        <li><a href="https://github.com/keoramets/TurtleID">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Research</h4>
+      <ul>
+        <li><a href="turtle.html">The eastern box turtle</a></li>
+        <li><a href="research.html">Questions and methods</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="publications.html#reading">Reading list</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="about.html">People and sponsor</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="contribute.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fine">
+      <span>TurtleID is a student research project at Franklin College, Indiana, supported by the Digital Fluency program through the AI Student Research Fellows.</span>
+      <span>Code released under the <a href="contribute.html#license">open-source licence</a> in the repository.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

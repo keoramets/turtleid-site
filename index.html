@@ -1,16 +1,207 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>TurtleID models</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5">
-<h1>TurtleID models</h1>
-<p>AI models for the TurtleID app, which re-identifies eastern box turtles from shell photos.
-The app reads <a href="models.json">models.json</a> to list the models you can download
-(Settings, Get AI models, Download from TurtleID).</p>
-<p>The model files themselves are attached to the
-<a href="https://github.com/keoramets/turtleid-models/releases">releases</a> of this repository.</p>
-<h2>Models</h2>
-<ul>
-<li><b>DINOv2 Small</b> (version 1.0, 87 MB). DINOv2 ViT-S/14 by Meta AI, exported to ONNX with no changes to its weights.
-Licence: Apache 2.0.</li>
-</ul>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TurtleID</title>
+  <meta name="description" content="TurtleID is an undergraduate AI research project and open-source Android app for recognising individual eastern box turtles from shell photographs, offline.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID<small>Shell pattern re-identification</small></span></a>
+    <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="turtle.html">The turtle</a>
+        <a href="research.html">Research</a>
+        <a href="app.html">The app</a>
+        <a href="docs.html">Docs</a>
+        <a href="publications.html">Publications</a>
+        <a href="about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm btn-github" href="https://github.com/keoramets/TurtleID"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="photo-hero">
+  <div class="bg"><img src="assets/photos/turtle-hero.jpg" alt="An eastern box turtle on the forest floor"><img class="fallback" src="assets/img/carapace.svg" alt=""></div>
+  <div class="wrap">
+    <div class="hero-meta">
+      <span class="pill">AI Student Research Fellows, 2026 to 2027</span>
+      <span class="pill">Franklin College</span>
+    </div>
+    <h1>Can a phone recognise a turtle it has <em>met before?</em></h1>
+    <p class="lede">TurtleID is an undergraduate research project. It tests whether small machine-learning models, running offline on an ordinary Android device, can identify individual eastern box turtles from the patterns on their shells. Alongside the research, the project builds a free, open-source field app.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/></svg> Explore the research</a>
+      <a class="btn btn-ghost" href="app.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg> See the app in use</a>
+    </div>
+    <span class="credit">Photo: Adobe Stock #518671318</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="prose">
+        <span class="eyebrow">The research in brief</span>
+        <h2>Same turtle, different year</h2>
+        <p>Biologists who study eastern box turtles need to know which individual they have found. Is this turtle new, or one first recorded three years ago on the same trail? Every box turtle has its own pattern of markings on its shell, so a photograph can work like a fingerprint.</p>
+        <p>TurtleID compares three ways of matching those photographs on a phone or tablet with no internet connection. It measures how often each one picks the right turtle, whether it can tell when a turtle is new, and how fast it runs. A person confirms every match.</p>
+        <a class="btn btn-ghost btn-sm" href="research.html" style="justify-self:start">Read the research plan</a>
+      </div>
+      <figure class="photo "><div class="ph" style="--ar:4 / 3"><img src="assets/photos/julius-field.jpg" alt="Julius photographing a turtle shell in the field"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Julius photographing a turtle shell in the field</b><span>A landscape photo of you at work outdoors.</span><code>assets/photos/julius-field.jpg</code></div></div><figcaption><b>In the field.</b> Photographing a shell for the reference collection.</figcaption></figure>
+    </div>
+    <div class="facts" style="margin-top:40px">
+      <div><b>3</b><span>matching methods compared</span></div>
+      <div><b>0</b><span>internet needed in the field</span></div>
+      <div><b>1</b><span>person confirms every match</span></div>
+      <div><b>May 2027</b><span>results at Scholar's Day</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Meet the eastern box turtle</span>
+      <h2>What the model looks at</h2>
+      <p class="lede">The top of the shell, the carapace, is made of plates called scutes. Their markings are the turtle's fingerprint. Hover over or tap a note to see where it is on the shell.</p>
+    </div>
+    <figure class="zoomfig "><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="zf-media"><img src="assets/img/shell-top.jpg" alt="A turtle shell photographed from directly above, head at the top, showing its scutes and growth rings" width="800" height="1192"><span class="zf-mark" data-fx="0" style="left:40%;top:50%;width:23%;height:14%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:72%;top:36%;width:19%;height:15%"><b>2</b></span><span class="zf-mark" data-fx="0" style="left:1%;top:36%;width:11%;height:38%"><b>3</b></span></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>A pattern no other turtle has</h4><p>The light centres, dark seams and colour on each scute make a pattern that differs from turtle to turtle and stays recognisable for years. On an eastern box turtle it is yellow and orange rays and spots. This is what TurtleID compares.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>Growth rings</h4><p>Each scute adds rings (annuli) as the turtle grows. Over the years they wear smooth, so the same shell can look slightly different between encounters.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>Marginal scutes and notches</h4><p>The scutes around the edge. Chips, notches and old injuries here help biologists tell turtles apart, but a new chip can confuse a model.</p></div></li></ol></div><figcaption><b>Fig. 1.</b> A turtle shell seen from above. Box turtles have the same scute layout with their own yellow markings. Photo: Adobe Stock #256110860.</figcaption></figure>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn-ghost btn-sm" href="turtle.html">More about the turtle and why it matters</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why it matters</span>
+      <h2>Small turtle, long life, slow recovery</h2>
+    </div>
+    <div class="grid grid-2" style="align-items:start">
+      <div class="grid grid-2">
+        <div class="card"><h3>They live for decades</h3><p>Eastern box turtles can live more than 50 years, often in the same small patch of woodland. Following one animal across many years needs a reliable way to recognise it.</p></div>
+        <div class="card"><h3>Populations recover slowly</h3><p>They mature late and lay few eggs, so losing even a few adults matters. The species is listed as Vulnerable on the IUCN Red List.</p></div>
+        <div class="card"><h3>Less handling</h3><p>A photo taken in seconds could support marking and tagging methods, with less stress for the animal.</p></div>
+        <div class="card"><h3>Works where the turtles are</h3><p>Forests rarely have signal. Running fully offline means the method works where field biologists actually need it.</p></div>
+      </div>
+      <figure class="photo "><div class="ph" style="--ar:4 / 5"><img src="assets/photos/turtle-2.jpg" alt="Eastern box turtle close-up"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Eastern box turtle close-up</b><code>assets/photos/turtle-2.jpg</code></div></div><figcaption> <span class="credit">Photo: Adobe Stock #357871282</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The app</span>
+      <h2>A field notebook that knows its turtles</h2>
+      <p class="lede">The TurtleID app records each encounter with a photo, date, time and GPS, then helps you decide which turtle it is. Every screen is explained step by step on the app page.</p>
+    </div>
+    <div class="grid grid-3">
+      <a class="card" href="app.html#new-observation" style="padding:16px"><img src="assets/screens/new-observation.jpg" alt="New observation screen" style="border-radius:10px;border:1px solid var(--line)"><h3>1. Record</h3><p>Photograph the shell. Date, time and GPS fill in by themselves.</p></a>
+      <a class="card" href="app.html#match-review" style="padding:16px"><img src="assets/screens/match-review.jpg" alt="Review matches screen" style="border-radius:10px;border:1px solid var(--line)"><h3>2. Compare</h3><p>See possible matches, best first, and compare the shells side by side.</p></a>
+      <a class="card" href="app.html#turtle-profile" style="padding:16px"><img src="assets/screens/turtle-profile.jpg" alt="Turtle profile screen" style="border-radius:10px;border:1px solid var(--line)"><h3>3. Decide</h3><p>Confirm the turtle, register a new one, or keep it for later review.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">From the field</span>
+      <h2>Research in pictures</h2>
+    </div>
+    <div class="mosaic">
+      <figure class="photo wide"><div class="ph" style="--ar:16 / 10"><img src="assets/photos/app-in-use.jpg" alt="Using the TurtleID app on the tablet outdoors"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Using the TurtleID app on the tablet outdoors</b><code>assets/photos/app-in-use.jpg</code></div></div><figcaption><b>The app in use.</b> Recording an encounter on the tablet.</figcaption></figure>
+      <figure class="photo "><div class="ph" style="--ar:4 / 5"><img src="assets/photos/photographing-shell.jpg" alt="Close-up of photographing a shell"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Close-up of photographing a shell</b><code>assets/photos/photographing-shell.jpg</code></div></div><figcaption><b>Capturing the pattern.</b></figcaption></figure>
+      <figure class="photo half"><div class="ph" style="--ar:16 / 10"><img src="assets/photos/field-site.jpg" alt="The woodland study area"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: The woodland study area</b><span>Avoid landmarks that reveal the exact location.</span><code>assets/photos/field-site.jpg</code></div></div><figcaption><b>The study area.</b> Exact turtle locations are never published.</figcaption></figure>
+      <figure class="photo half"><div class="ph" style="--ar:16 / 10"><img src="assets/photos/lab-work.jpg" alt="Working on the experiments at the computer"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Working on the experiments at the computer</b><code>assets/photos/lab-work.jpg</code></div></div><figcaption><b>Back at the lab.</b> Running the matching experiments.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap researcher">
+    <figure class="photo "><div class="ph" style="--ar:4 / 5"><img src="assets/photos/julius.jpg" alt="Portrait of Julius Choga"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Portrait of Julius Choga</b><span>A friendly head-and-shoulders portrait.</span><code>assets/photos/julius.jpg</code></div></div></figure>
+    <div class="prose">
+      <span class="eyebrow">The researcher</span>
+      <h2>Julius Choga</h2>
+      <p class="muted">Software Engineering, Franklin College. AI Student Research Fellow, 2026 to 2027.</p>
+      <p>Julius leads the TurtleID project: the research design, the machine-learning experiments and the field app. <span class="todo"><b>Fill in:</b> two or three sentences in your own words: why you chose this project and what you hope it leads to.</span></p>
+      <a class="btn btn-ghost btn-sm" href="about.html" style="justify-self:start">Meet the whole team</a>
+    </div>
+  </div>
+</section>
+
+<section class="sponsor">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eyebrow">Sponsored research</span>
+      <h2>Supported by the AI Student Research Fellows program</h2>
+      <p>TurtleID is sponsored by Franklin College's Digital Fluency program through the AI Student Research Fellows, launched in 2026. Fellows carry out a real AI research project from fall through Scholar's Day in May, mentored by faculty and by professionals working in the field.</p>
+      <a href="about.html#program">About the program and the mentors</a>
+    </div>
+    <ul>
+      <li><b>Andrew Rosner</b>Program Director and Research Sponsor</li>
+      <li><b>Dr. Ben O'Neal</b>Faculty Research Lead and Biology Advisor</li>
+      <li><b>Jessica Mahoney, MLS</b>Research Methodology and Documentation Advisor</li>
+      <li><b>Andrew Engel, Ph.D.</b>Industry Advisor, AI and Machine Learning</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID</span></a>
+      <p class="muted small" style="margin-top:12px;max-width:40ch">Open-source research software for recognising individual eastern box turtles from photographs of their shells, offline, on an Android device.</p>
+    </div>
+    <div>
+      <h4>Software</h4>
+      <ul>
+        <li><a href="app.html">Using the app</a></li>
+        <li><a href="docs.html">Getting started</a></li>
+        <li><a href="guide/index.html">Build guide</a></li>
+        <li><a href="https://github.com/keoramets/TurtleID">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Research</h4>
+      <ul>
+        <li><a href="turtle.html">The eastern box turtle</a></li>
+        <li><a href="research.html">Questions and methods</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="publications.html#reading">Reading list</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="about.html">People and sponsor</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="contribute.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fine">
+      <span>TurtleID is a student research project at Franklin College, Indiana, supported by the Digital Fluency program through the AI Student Research Fellows.</span>
+      <span>Code released under the <a href="contribute.html#license">open-source licence</a> in the repository.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

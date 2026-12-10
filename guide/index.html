@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build TurtleID: Step by Step</title>
+  <meta name="description" content="A beginner's step by step guide to building the TurtleID tablet app with Expo, React Native and SQLite.">
+
+  <!-- Fonts: Inter for text, JetBrains Mono for code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <!-- Code colours (optional: the guide works offline without them) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky top bar -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Show all steps">&#9776;</button>
+    <div class="logo" aria-hidden="true">T</div>
+    <div class="brand">
+      <div class="brand-title">Build TurtleID</div>
+      <div class="brand-sub">Expo + React Native + SQLite, step by step</div>
+    </div>
+    <div class="progress" title="Finished steps">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-text" id="progressText">0 / 0</span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">&#9680;</button>
+  </header>
+
+  <div class="layout">
+    <!-- Left: every step, grouped by stage -->
+    <nav class="sidebar" id="sidebar" aria-label="Steps"></nav>
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- Right: the current step -->
+    <main class="main">
+      <article id="step"></article>
+
+      <div class="step-nav">
+        <button class="btn" id="prevBtn" type="button">&larr; Previous</button>
+        <label class="done-check"><input type="checkbox" id="doneBox"> I finished this step</label>
+        <button class="btn btn-primary" id="nextBtn" type="button">Next &rarr;</button>
+      </div>
+      <p class="hint">Tip: use the &larr; and &rarr; keys to move between steps.</p>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="steps.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

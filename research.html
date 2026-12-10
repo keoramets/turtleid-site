@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TurtleID Research</title>
+  <meta name="description" content="Research question, methods and evaluation plan for offline re-identification of eastern box turtles.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID<small>Shell pattern re-identification</small></span></a>
+    <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="turtle.html">The turtle</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="app.html">The app</a>
+        <a href="docs.html">Docs</a>
+        <a href="publications.html">Publications</a>
+        <a href="about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm btn-github" href="https://github.com/keoramets/TurtleID"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">The research</span>
+    <h1>Re-identifying individual turtles, offline</h1>
+    <p class="lede">The question is not whether a photo shows an eastern box turtle. It is whether a newly photographed turtle is the same individual recorded at an earlier encounter, sometimes years before.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">Research question</span>
+      <h2>How accurately and efficiently can offline, on-device models re-identify individual eastern box turtles from shell photographs taken at separate encounters?</h2>
+      <p class="small muted">Working question, November 2026. To be confirmed with faculty mentors.</p>
+    </div>
+    <div class="prose">
+      <h3>Sub-questions</h3>
+      <ul>
+        <li>Which method best matches verified individuals across encounters?</li>
+        <li>How do photo quality and camera angle affect recognition?</li>
+        <li>Can a method correctly say "this turtle is not in the collection"?</li>
+        <li>How fast and memory-efficient is each method on Android hardware?</li>
+      </ul>
+      <h3>Why it matters</h3>
+      <p>Eastern box turtles (<i>Terrapene carolina carolina</i>) live long lives in small home ranges, so knowing which individual you have found is central to monitoring them. Marking turtles takes time and handling. A reliable photo method that works without signal in the woods could support long-term studies with less disturbance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Methods compared</span>
+      <h2>Three different approaches, tested on the same photos</h2>
+      <p class="lede">A Python pilot comes first. A method that works on a laptop is not automatically fast enough on a phone, so on-device testing follows.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><span class="tag">Baseline</span><h3>ORB feature matching</h3><p>A classical computer-vision method that finds and matches small distinctive points between two images. No neural network. Possibly SIFT as an alternative.</p></div>
+      <div class="card"><span class="tag">Wildlife-specific</span><h3>MegaDescriptor</h3><p>A lightweight variant such as MegaDescriptor-T-224, trained for animal re-identification. Turns each photo into an embedding to compare by similarity.</p></div>
+      <div class="card"><span class="tag">General-purpose</span><h3>DINOv2 Small</h3><p>A general image model used as a contrasting baseline, to see how much a wildlife-specific model helps.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:16px">These are candidates, not final choices. Licences, model size, preprocessing and conversion to an Android runtime still need to be checked.</p>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Comparing two photos of a shell</h2>
+      <p class="lede">The simplest method in the study matches small points between two photos. The deep-learning methods instead turn each photo into a list of numbers (an embedding) and compare those, but the question is the same: how alike are these two shells?</p>
+    </div>
+    <figure class="zoomfig stack"><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="zf-media"><img src="assets/img/match.jpg" alt="Two photos of the same shell, the second rotated and darker, with lines joining matching points" width="900" height="500"><span class="zf-mark" data-fx="0" style="left:20%;top:27%;width:14%;height:12%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:40%;top:38%;width:24%;height:34%"><b>2</b></span><span class="zf-mark" data-fx="0" style="left:64%;top:20%;width:24%;height:30%"><b>3</b></span></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>Distinctive points</h4><p>A feature method such as ORB finds small, distinctive spots in the markings, like the tip of a yellow ray.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>Matching pairs</h4><p>Each line joins two points that look alike in both photos. Many consistent lines suggest the same turtle.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>A photo from an earlier year</h4><p>The second photo is rotated, smaller and darker. A good method still finds the same points. Here OpenCV ORB found hundreds of consistent pairs.</p></div></li></ol></div><figcaption><b>Fig. 4.</b> Real ORB feature matches between a shell photo and a rotated, darker copy of it, standing in for two encounters with the same turtle. Photo: Adobe Stock #256110860.</figcaption></figure>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">Evaluation design</span>
+      <h2>Fair tests, no shortcuts</h2>
+      <ul>
+        <li><b>Gallery and queries.</b> Reference photos come from earlier encounters; test photos come from different, later encounters.</li>
+        <li><b>No leakage.</b> Near-identical photos from the same encounter stay together, so a method cannot match a photo to its own twin.</li>
+        <li><b>Unknown turtles.</b> Some individuals are kept out of the gallery entirely, to test whether a method can reject a turtle it has never seen.</li>
+        <li><b>Thresholds on validation data.</b> Settings are tuned on separate validation photos, never on the final test set.</li>
+        <li><b>Same conditions.</b> Every method sees the same queries, with all preprocessing documented.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measurement</th><th>What it tells us</th></tr></thead>
+          <tbody>
+            <tr><td>Rank-1 accuracy</td><td>Is the top candidate the right turtle?</td></tr>
+            <tr><td>Rank-5 accuracy</td><td>Is the right turtle in the top five?</td></tr>
+            <tr><td>False acceptance</td><td>How often an unknown turtle is matched to a known one</td></tr>
+            <tr><td>False rejection</td><td>How often a known turtle is called unknown</td></tr>
+            <tr><td>Inference latency</td><td>Milliseconds per comparison on the device</td></tr>
+            <tr><td>Peak memory, model size</td><td>Whether it fits on an ordinary phone</td></tr>
+            <tr><td>Airplane-mode test</td><td>Whether it truly works offline</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px">Results will also be broken down by lighting, blur, resolution, angle and time between encounters. Uncertainty will account for repeated photos of the same turtle.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">Study area and data</span>
+      <h2>Photos from a local conservation project</h2>
+      <p>The candidate dataset is a collection of shell photographs from an ongoing box turtle project at a nature preserve and nearby private land in central Indiana, provided by the project's biology collaborator.</p>
+      <p>Before it can be used as a benchmark, the collection is being audited: how many individuals, encounters and years it covers, how identities were verified, and which shell views appear. Until then it is treated as a promising candidate dataset, not a validated one. If the labels cannot be verified for enough turtles, a public wildlife re-identification dataset will be used for benchmarking instead.</p>
+      <p><span class="todo"><b>Fill in:</b> confirm with Dr. O'Neal whether the preserve may be named publicly.</span></p>
+    </div>
+    <div class="callout warn" style="align-self:start">
+      <b>Data protection</b>
+      <p>Study photographs are not published with the app or this site. Precise turtle locations are never shared publicly, because box turtles are at risk from collection. Any data release will follow the permissions of the landowners and the biology collaborator.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Research in action</span><h2>Field work and lab work</h2></div>
+    <div class="mosaic">
+      <figure class="photo wide"><div class="ph" style="--ar:16 / 10"><img src="assets/photos/field-survey.jpg" alt="Searching for turtles during a field survey"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Searching for turtles during a field survey</b><code>assets/photos/field-survey.jpg</code></div></div><figcaption><b>Field survey.</b></figcaption></figure>
+      <figure class="photo "><div class="ph" style="--ar:4 / 5"><img src="assets/photos/dataset-example.jpg" alt="Example of a reference photo from the dataset"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Example of a reference photo from the dataset</b><span>Only with permission, and with no location data.</span><code>assets/photos/dataset-example.jpg</code></div></div><figcaption><b>Reference photo.</b></figcaption></figure>
+      <figure class="photo half"><div class="ph" style="--ar:16 / 10"><img src="assets/photos/mentor-meeting.jpg" alt="Meeting with research mentors"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Meeting with research mentors</b><code>assets/photos/mentor-meeting.jpg</code></div></div><figcaption><b>Mentor check-in.</b></figcaption></figure>
+      <figure class="photo half"><div class="ph" style="--ar:16 / 10"><img src="assets/photos/scholars-day.jpg" alt="Poster at Scholar's Day"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-5 4 4 3-3 6 6"/></svg><b>Photo: Poster at Scholar's Day</b><span>Add after May 2027.</span><code>assets/photos/scholars-day.jpg</code></div></div><figcaption><b>Scholar's Day 2027.</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="section" id="timeline">
+  <div class="wrap split">
+    <div class="prose">
+      <span class="eyebrow">Timeline</span>
+      <h2>Working plan</h2>
+      <p>These are planning targets from the research workbook, not confirmed dates. They will be updated after review with the faculty mentors.</p>
+      <p><span class="todo"><b>Fill in:</b> choose Plan A (full draft March 2027) or Plan B (research in January 2027) and remove the other.</span></p>
+    </div>
+    <ol class="timeline">
+      <li class="done"><time>Oct 2026</time><h4>Define the question and scope</h4><p>Draft research question, significance and exclusions.</p></li>
+      <li class="done"><time>Nov 2026</time><h4>Field app version 1</h4><p>Capture, profiles, match review and CSV export working on a tablet.</p></li>
+      <li class="next"><time>Nov to Dec 2026</time><h4>Sources, methods and dataset audit</h4><p>15 to 20 annotated sources, methods outline, first sections due 3 Dec 2026.</p></li>
+      <li><time>Jan to Mar 2027</time><h4>Python pilot and full draft</h4><p>Run the methods on a verified subset, then on the device.</p></li>
+      <li><time>13 May 2027</time><h4>Franklin College Scholar's Day</h4><p>Planned presentation of the work.</p></li>
+      <li><time>Jun 2027</time><h4>Journal submission target</h4><p>Venue to be decided with mentors.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Limits</span>
+      <h2>What this study will not claim</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Not the first turtle photo-ID</h3><p>Related work already exists, such as the USGS QTAP project and pattern-recognition studies of box turtles. The contribution is a careful comparison of offline methods.</p></div>
+      <div class="card"><h3>Scores are not certainty</h3><p>A high similarity score is not a calibrated probability that two photos show the same turtle. A person confirms every match.</p></div>
+      <div class="card"><h3>Results may not generalise</h3><p>Findings will be reported for this dataset and the devices tested, with their limits stated plainly.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--green)"/><g fill="none" stroke="var(--green-ink)" stroke-width="1.6" stroke-linejoin="round"><path d="M16 6.5 22.5 10v8L16 25.5 9.5 18v-8Z"/><path d="M16 6.5v5.2M22.5 10 18 13M9.5 10 14 13M14 13h4l1.2 4.5L16 20.5l-3.2-3Z"/></g></svg><span>TurtleID</span></a>
+      <p class="muted small" style="margin-top:12px;max-width:40ch">Open-source research software for recognising individual eastern box turtles from photographs of their shells, offline, on an Android device.</p>
+    </div>
+    <div>
+      <h4>Software</h4>
+      <ul>
+        <li><a href="app.html">Using the app</a></li>
+        <li><a href="docs.html">Getting started</a></li>
+        <li><a href="guide/index.html">Build guide</a></li>
+        <li><a href="https://github.com/keoramets/TurtleID">Source code</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Research</h4>
+      <ul>
+        <li><a href="turtle.html">The eastern box turtle</a></li>
+        <li><a href="research.html">Questions and methods</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="publications.html#reading">Reading list</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="about.html">People and sponsor</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="contribute.html#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="fine">
+      <span>TurtleID is a student research project at Franklin College, Indiana, supported by the Digital Fluency program through the AI Student Research Fellows.</span>
+      <span>Code released under the <a href="contribute.html#license">open-source licence</a> in the repository.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
