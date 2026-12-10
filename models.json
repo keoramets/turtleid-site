@@ -1,0 +1,18 @@
+{
+    "models":  [
+                   {
+                       "id":  "dinov2-s",
+                       "name":  "DINOv2 Small",
+                       "version":  "1.0",
+                       "method":  "embedding",
+                       "format":  "onnx",
+                       "file":  "dinov2-s.onnx",
+                       "input_size":  224,
+                       "embedding_dim":  384,
+                       "bytes":  86632491,
+                       "sha256":  "028dbab95ea9e37ece4f8afa188617f5037d64c669f142174b57ec642112ec6a",
+                       "md5":  "4c52f4c91143307b8c1e5267e3dccb48",
+                       "url":  "https://github.com/keoramets/turtleid-models/releases/download/dinov2-s-1.0/dinov2-s.onnx"
+                   }
+               ]
+}
