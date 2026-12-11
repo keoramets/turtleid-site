@@ -1,18 +1,46 @@
 {
-    "models":  [
-                   {
-                       "id":  "dinov2-s",
-                       "name":  "DINOv2 Small",
-                       "version":  "1.0",
-                       "method":  "embedding",
-                       "format":  "onnx",
-                       "file":  "dinov2-s.onnx",
-                       "input_size":  224,
-                       "embedding_dim":  384,
-                       "bytes":  86632491,
-                       "sha256":  "028dbab95ea9e37ece4f8afa188617f5037d64c669f142174b57ec642112ec6a",
-                       "md5":  "4c52f4c91143307b8c1e5267e3dccb48",
-                       "url":  "https://github.com/keoramets/turtleid-site/releases/download/dinov2-s-1.0/dinov2-s.onnx"
-                   }
-               ]
+  "models": [
+    {
+      "id": "dinov2-s",
+      "name": "DINOv2 Small + turtle finder",
+      "version": "1.1",
+      "method": "embedding",
+      "format": "onnx",
+      "file": "dinov2-s-crop.onnx",
+      "input_size": 640,
+      "input_mode": "letterbox",
+      "embedding_dim": 384,
+      "bytes": 99520100,
+      "sha256": "651f540d8ad223a58ccee043e75af6f403a6fcd4ab4d1ab438c04550cb31f543",
+      "md5": "1cfaa57525a2243108a44a75dad32bf9",
+      "url": "https://github.com/keoramets/turtleid-site/releases/download/dinov2-s-1.1/dinov2-s-crop.onnx"
+    }
+  ],
+  "matchers": [
+    {
+      "id": "shell-detail",
+      "kind": "matcher",
+      "name": "Shell detail check (DISK + LightGlue light)",
+      "version": "1.1",
+      "keypoints": 1024,
+      "max_side": 768,
+      "layers": 3,
+      "files": {
+        "disk": {
+          "file": "disk-1024.onnx",
+          "bytes": 4394440,
+          "sha256": "59f04459bf1d142d65fa87852765ed9a796bc01ea58a5dc5d1704fd5bdc50325",
+          "md5": "aa04079a3189e9d03d6020c32a68c24f",
+          "url": "https://github.com/keoramets/turtleid-site/releases/download/shell-detail-1.1/disk-1024.onnx"
+        },
+        "lightglue": {
+          "file": "lightglue-disk-1024-3l.onnx",
+          "bytes": 16316691,
+          "sha256": "5bc3e07b78c1516e2bf47dc9fe2c9d85a583db3c36271dffa068f66a68db67a2",
+          "md5": "ae3ce475a06a6a4480098cf03232d852",
+          "url": "https://github.com/keoramets/turtleid-site/releases/download/shell-detail-1.1/lightglue-disk-1024-3l.onnx"
+        }
+      }
+    }
+  ]
 }
