@@ -1,6 +1,23 @@
 {
   "models": [
     {
+      "id": "dinov3-l",
+      "name": "DINOv3 Large + turtle finder",
+      "version": "1.0",
+      "method": "embedding",
+      "format": "onnx",
+      "file": "dinov3-l-crop-w8.onnx",
+      "input_size": 640,
+      "input_mode": "letterbox",
+      "embedding_dim": 1024,
+      "licence": "DINOv3 License (Meta)",
+      "bytes": 357447174,
+      "sha256": "d389275163513ed52261c6f9a176a5be78e0f5cadf655b485085da090ec3bdac",
+      "md5": "28711e228c8f5b8afe9494aceb95e61f",
+      "url": "https://github.com/keoramets/turtleid-site/releases/download/dinov3-l-1.0/dinov3-l-crop-w8.onnx",
+      "licence_url": "https://keoramets.github.io/turtleid-site/models/DINOv3-LICENSE.md"
+    },
+    {
       "id": "dinov2-s",
       "name": "DINOv2 Small + turtle finder",
       "version": "1.1",
