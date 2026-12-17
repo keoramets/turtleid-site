@@ -1,7 +1,18 @@
-# TurtleID website
+# TurtleID | Eastern box turtle re-identification
 
-Static website for the TurtleID research project and app. Plain HTML, CSS and a
-little JavaScript. No build step, no frameworks.
+[View live site](https://keoramets.github.io/turtleid-site/) · [Portfolio](https://keoramets.github.io/julius-portfolio-website/)
+
+Can a phone recognize a turtle it has seen before? This Franklin College research project explores whether shell patterns can help biologists identify individual turtles during fieldwork, even without a network connection.
+
+[![TurtleID research homepage featuring an Eastern box turtle](https://raw.githubusercontent.com/keoramets/julius-portfolio-website/bf85e342d9e8867324977ae8ba4236f391b25b3c/docs/previews/turtleid-site.jpg)](https://keoramets.github.io/turtleid-site/)
+
+## Explore the project
+
+- [Research methods](https://keoramets.github.io/turtleid-site/research.html) explain how candidate matches are evaluated.
+- [App walkthrough](https://keoramets.github.io/turtleid-site/app.html) follows the field workflow screen by screen.
+- [Documentation](https://keoramets.github.io/turtleid-site/docs.html) covers installation and development.
+
+This repository hosts the public research site and model catalog. The website uses HTML, CSS and JavaScript with no build step.
 
 ## Files
 
