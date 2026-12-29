@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5">
 <h1>TurtleID models</h1>
-<p>AI models for the TurtleID app, which re-identifies eastern box turtles from shell photos.
+<p>AI models for the TurtleID app, which re-identifies Eastern Box Turtles from shell photos.
 The app reads <a href="models.json">models.json</a> to list the models you can download
 (Settings, Get AI models, Download from TurtleID).</p>
 <p>The model files themselves are attached to the
@@ -12,10 +12,10 @@ The app reads <a href="models.json">models.json</a> to list the models you can d
 <ul>
 <li><b>DINOv2 Small + turtle finder</b> (version 1.1, 100 MB, for app 1.1.0 and later). A small turtle finder
 (MobileNetV3, trained on our own photos) cuts each photo down to a square around the turtle, then DINOv2 ViT-S/14
-by Meta AI (weights unchanged) describes the shell. Licence: Apache 2.0 (DINOv2), BSD 3-Clause (MobileNetV3).</li>
+by Meta AI (weights unchanged) describes the shell. License: Apache 2.0 (DINOv2), BSD 3-Clause (MobileNetV3).</li>
 <li><b>Shell detail check</b> (version 1.1, 21 MB, for app 1.1.0 and later). DISK point finder and a light 3-layer
 LightGlue point matcher, converted to ONNX. Re-checks the AI model's top 10 turtles point by point.
-Licence: Apache 2.0.</li>
+License: Apache 2.0.</li>
 <li><b>DINOv2 Small</b> (version 1.0, 87 MB, for app 1.0.0). Still available on the
 <a href="https://github.com/keoramets/turtleid-site/releases/tag/dinov2-s-1.0">releases page</a>.</li>
 </ul>

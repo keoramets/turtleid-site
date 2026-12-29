@@ -438,7 +438,7 @@ figure.photo { margin: 0; display: grid; gap: 10px; min-width: 0; }
 .photo-hero .bg img { width: 100%; height: 100%; object-fit: cover; }
 .photo-hero .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14, 24, 16, .88) 0%, rgba(14, 24, 16, .62) 48%, rgba(14, 24, 16, .15) 100%); }
 .photo-hero .wrap { position: relative; padding-block: 96px 88px; display: grid; gap: 22px; max-width: var(--max); }
-.photo-hero h1 { max-width: 16ch; color: #fff; }
+.photo-hero h1 { max-width: 19ch; color: #fff; }
 .photo-hero h1 em { font-style: normal; color: #F2C14E; }
 .photo-hero .lede { color: rgba(255, 255, 255, .86); }
 .photo-hero .pill { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #fff; }
@@ -493,3 +493,16 @@ figure.photo { margin: 0; display: grid; gap: 10px; min-width: 0; }
 /* Published site: hide the 'Fill in' notes. Delete this rule to see them again while editing. */
 .todo { display: none !important; }
 
+
+/* Published site: hide photo slots that have no picture yet. They appear once the file exists. */
+.photo.missing { display: none; }
+
+/* Hero: keep the text readable over the photo */
+.photo-hero .lede { max-width: 54ch; }
+@media (max-width: 760px) { .photo-hero .bg::after { background: linear-gradient(180deg, rgba(14, 24, 16, .72) 0%, rgba(14, 24, 16, .82) 100%); } }
+
+/* Tablets: give nested card grids the full width */
+@media (max-width: 960px) {
+  .grid-2:has(> .grid-2) { grid-template-columns: 1fr; }
+  .grid-2 > .photo .ph[style*="4 / 5"] { --ar: 16 / 10 !important; }
+}

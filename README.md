@@ -1,10 +1,10 @@
-# TurtleID | Eastern box turtle re-identification
+# TurtleID | Eastern Box Turtle re-identification
 
 [View live site](https://keoramets.github.io/turtleid-site/) · [Portfolio](https://keoramets.github.io/julius-portfolio-website/)
 
-Can a phone recognize a turtle it has seen before? This Franklin College research project explores whether shell patterns can help biologists identify individual turtles during fieldwork, even without a network connection.
+TurtleID investigates whether AI models running locally on smartphones and tablets can reliably identify individual Eastern Box Turtles (*Terrapene carolina carolina*) from photographs of their shell patterns, without a network connection. The project is conducted at Franklin College, Indiana.
 
-[![TurtleID research homepage featuring an Eastern box turtle](https://raw.githubusercontent.com/keoramets/julius-portfolio-website/main/docs/previews/turtleid-site.jpg)](https://keoramets.github.io/turtleid-site/)
+[![TurtleID research homepage featuring an Eastern Box Turtle](https://raw.githubusercontent.com/keoramets/julius-portfolio-website/main/docs/previews/turtleid-site.jpg)](https://keoramets.github.io/turtleid-site/)
 
 ## Explore the project
 
