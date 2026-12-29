@@ -17,7 +17,7 @@
   var STARTERS = [
     'How do I install the app?',
     'Does it work without internet?',
-    'What AI model does it use?',
+    'How accurate is it?',
     'How do I record a turtle?'
   ];
 

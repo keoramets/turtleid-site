@@ -139,6 +139,46 @@
   </div>
 </section>
 
+<section class="section" id="dataset">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Dataset summary</span>
+      <h2>Current dataset and preliminary results</h2>
+      <p class="lede">Matching methods are tested on photographs taken between 2013 and 2026. Each repeat photograph is compared with all recorded individuals to determine whether the correct turtle is ranked highly.</p>
+    </div>
+    <div class="facts">
+      <div><b>542</b><span>photographs after removal of duplicates</span></div>
+      <div><b>158</b><span>individual turtles</span></div>
+      <div><b>109</b><span>repeat photographs from later encounters, used as test queries</span></div>
+      <div><b>72%</b><span>of queries with the correct turtle in the top five</span></div>
+    </div>
+    <div class="split" style="margin-top:40px">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Measurement, app version 1.5.0</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Correct turtle ranked first (rank-1)</td><td>59 of 109 (54%)</td></tr>
+            <tr><td>Correct turtle in the top five (rank-5)</td><td>79 of 109 (72%)</td></tr>
+            <tr><td>Method</td><td>DINOv3 Large with local feature comparison</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <h3>Interpretation</h3>
+        <p>These results are preliminary. The same photographs were used while the method was developed, so accuracy on new turtles may be lower. The number of turtles photographed at more than one encounter is small, and an independent test set is needed.</p>
+        <p>The study photographs and the locations of the turtles are not published.</p>
+        <a class="btn btn-ghost btn-sm" href="contribute.html#datasets" style="justify-self:start">Contribute a dataset</a>
+      </div>
+    </div>
+    <div class="section-head" style="margin-top:56px"><h3>Example comparison</h3></div>
+    <div class="grid grid-2">
+      <figure class="photo"><img src="assets/img/match-same.jpg" alt="Two views of the same shell joined by many matching points" width="1420" height="700" style="width:100%;height:auto;border-radius:12px"><figcaption><b>Same turtle.</b> 533 matching points. The second view was simulated by rotating, tilting and darkening the first photograph. Separate encounters are more difficult and give fewer points. <span class="credit">Photo: Anne Parker, iNaturalist (CC BY), modified</span></figcaption></figure>
+      <figure class="photo"><img src="assets/img/match-different.jpg" alt="Shells of two different turtles joined by five matching points" width="1420" height="700" style="width:100%;height:auto;border-radius:12px"><figcaption><b>Different turtles.</b> 5 matching points, which occur by chance. <span class="credit">Photos: Anne Parker and Guy Babineau, iNaturalist (CC BY)</span></figcaption></figure>
+    </div>
+    <p class="small muted" style="margin-top:16px"><b>Fig. 5.</b> Points matched with OpenCV SIFT and a geometric check. Up to 60 points are drawn. These turtles are not part of the study dataset, and the app uses a different matching method.</p>
+  </div>
+</section>
+
 <section class="section" id="timeline">
   <div class="wrap split">
     <div class="prose">
