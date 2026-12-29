@@ -486,6 +486,9 @@ figure.photo { margin: 0; display: grid; gap: 10px; min-width: 0; }
 /* Stacked zoom figure: wide image on top, notes in a row below */
 .zoomfig.stack .zf-grid { grid-template-columns: 1fr; gap: 56px; }
 .zoomfig.stack .zf-media-wrap { max-width: 900px; }
+.zoomfig.stack .tablet { max-width: 900px; }
+.screen-block .zf-lines { display: none; }
+@media (max-width: 640px) { .screen-block .zf-mark b { width: 16px; height: 16px; font-size: .6rem; line-height: 16px; top: -8px; left: -8px; } .screen-block .tablet { padding: 8px; border-radius: 18px; } }
 .zoomfig.stack .zf-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .zoomfig.stack .zf-note { grid-template-columns: 1fr; justify-items: start; }
 @media (max-width: 860px) { .zoomfig.stack .zf-notes { grid-template-columns: 1fr; } .zoomfig.stack .zf-note { grid-template-columns: 88px minmax(0, 1fr); } }

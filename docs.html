@@ -37,7 +37,7 @@
 <div class="wrap docs">
   <aside class="docs-nav" aria-label="Documentation">
     <details open><summary>Documentation sections</summary>
-    <h4>Start here</h4><a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#run">Run on a tablet</a><h4>Using the app</h4><a href="#first-observation">Recording an observation</a><a href="#review">Reviewing matches</a><a href="#export">Exporting data</a><h4>For developers</h4><a href="#structure">Project structure</a><a href="#data-model">Data model</a><a href="#matching">Adding a matching method</a><a href="#build">Building an APK</a><h4>Help</h4><a href="#commands">Command reference</a><a href="#troubleshooting">Troubleshooting</a><a href="#guide">Step-by-step build guide</a>
+    <h4>Start here</h4><a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#run">Run on a tablet</a><h4>Using the app</h4><a href="#first-observation">Recording an encounter</a><a href="#review">Reviewing matches</a><a href="#export">Exporting data</a><h4>For developers</h4><a href="#structure">Project structure</a><a href="#data-model">Data model</a><a href="#matching">Adding a matching method</a><a href="#build">Building an APK</a><h4>Help</h4><a href="#commands">Command reference</a><a href="#troubleshooting">Troubleshooting</a><a href="#guide">Step-by-step build guide</a>
     </details>
   </aside>
 
@@ -45,7 +45,7 @@
     <section id="overview">
       <span class="eyebrow">Documentation</span>
       <h1>Getting started with TurtleID</h1>
-      <p class="lede">Instructions for installing TurtleID, recording observations, exporting data and developing the software. Prior experience with React Native is not required.</p>
+      <p class="lede">Instructions for installing TurtleID, recording encounters, exporting data and developing the software. Prior experience with React Native is not required.</p>
       <div class="callout"><b>New to mobile development?</b><p>The <a href="guide/index.html">step-by-step build guide</a> constructs the app from an empty folder in 28 steps and explains each file.</p></div>
     </section>
 
@@ -87,30 +87,33 @@ npm install</code></pre></div>
     </section>
 
     <section id="first-observation">
-      <h2>Recording an observation</h2>
+      <h2>Recording an encounter</h2>
       <ol>
-        <li>On the <b>Home</b> screen, tap <b>New observation</b>.</li>
-        <li>Tap <b>Take photo</b> or <b>From gallery</b>, then pick the side of the shell: carapace (top), plastron (bottom), left or right.</li>
-        <li>Check <b>When and where</b>. Date and time are recorded automatically and GPS is requested. If GPS is unavailable, enter a place name.</li>
-        <li>Add any notes, then tap <b>Save and find matches</b>.</li>
+        <li>Tap the <b>camera button</b>.</li>
+        <li>Fit the whole shell inside the frame and take the photograph, or tap <b>Import</b> to use an existing one.</li>
+        <li>Continue with the other shell views. Tap <b>Skip</b> if a view is not possible.</li>
+        <li>Tap <b>Finish</b>, then check the shell view of each photograph.</li>
+        <li>Check the time and place, add an observer name or notes if needed, then save the encounter to find matches. An unfinished encounter is kept as a draft under <b>Review</b>.</li>
       </ol>
       <div class="callout warn"><b>Protect turtle locations</b><p>Eastern Box Turtles are vulnerable to collection. Do not share exact GPS coordinates or photos with location data publicly. Ask the site owner or your supervisor what may be shared.</p></div>
     </section>
 
     <section id="review">
       <h2>Reviewing matches</h2>
-      <p>The <b>Review matches</b> screen shows the new photograph and the candidate matches. The observer makes the final identification:</p>
+      <p>The <b>Possible matches</b> screen lists recorded individuals with the closest candidates first. Select one to compare the two shells side by side. The observer makes the final identification:</p>
       <ul>
-        <li><b>This is it</b>: the photo is added to that turtle's encounter history.</li>
-        <li><b>Register new turtle</b>: give it a name or label and an optional field code, such as 107.</li>
-        <li><b>Not sure, decide later</b>: the observation is kept as unresolved and appears under <b>Needs review</b> on the Home screen.</li>
+        <li><b>Same turtle</b>: the encounter is added to that individual's history.</li>
+        <li><b>Not this one</b>: returns to the list of possible matches.</li>
+        <li><b>New turtle</b>: type a name or select a suggested one. The turtle ID is assigned automatically.</li>
+        <li><b>Decide later</b>: the encounter stays under <b>Review</b> until a decision is made.</li>
       </ul>
-      <p>When a model is active, each candidate shows a match score. The score is not a probability that two photographs show the same individual, so shell patterns should always be compared visually.</p>
+      <p>When a model is active, each candidate shows a match score: the cosine similarity between the DINOv3 embeddings of the new photograph and the most similar photograph of that turtle. With the shell detail check on, the 18 closest turtles are reordered using both the model result and the number of matching shell points, so the list is not always in match score order. The score is not a probability that two photographs show the same individual, so shell patterns should always be compared visually.</p>
     </section>
 
     <section id="export">
       <h2>Exporting data</h2>
-      <p>Open <b>Settings and export</b> and tap <b>Export observations (CSV)</b>. The Android share menu opens, so you can send the file by email, save it to Drive, or copy it to a USB drive. The CSV opens in Excel or Google Sheets.</p>
+      <p>Open <b>Settings</b> and tap <b>Export encounters</b>. The Android share menu opens, so you can send the file by email, save it to Drive, or copy it to a USB drive. The CSV opens in Excel or Google Sheets, with one row per photograph. Drafts are not included.</p>
+      <div class="callout warn"><b>Remove locations before sharing</b><p>The CSV contains exact coordinates and typed place names. Delete the <code>latitude</code>, <code>longitude</code> and <code>location_text</code> columns, and any places mentioned in <code>notes</code>, before giving the file to anyone outside the study.</p></div>
       <p>Everything is stored on the device only: a SQLite file named <code>turtleid.db</code> and a private <code>photos</code> folder. Uninstalling the app deletes them, so export regularly.</p>
     </section>
 
@@ -125,29 +128,38 @@ npm install</code></pre></div>
     database/
       database.js        <span class="c">all the SQL: tables and functions like getAllTurtles()</span>
     screens/
-      HomeScreen.js            <span class="c">turtle list and Needs review</span>
-      NewObservationScreen.js  <span class="c">photo, shell side, GPS, notes</span>
-      MatchReviewScreen.js     <span class="c">This is it / new turtle / not sure</span>
-      TurtleProfileScreen.js   <span class="c">details and encounter history</span>
-      SettingsScreen.js        <span class="c">matching method and CSV export</span>
+      DashboardScreen.js         <span class="c">totals, monthly chart, turtle of the day</span>
+      HomeScreen.js              <span class="c">the Turtles screen, with search</span>
+      GuidedCaptureScreen.js     <span class="c">photographs each shell view</span>
+      EncounterReviewScreen.js   <span class="c">check views, time, place and notes</span>
+      MatchReviewScreen.js       <span class="c">possible matches</span>
+      CompareScreen.js           <span class="c">side-by-side comparison, Same turtle</span>
+      NewTurtleScreen.js         <span class="c">name for a new individual</span>
+      TurtleProfileScreen.js     <span class="c">details and encounter history</span>
+      ReviewQueueScreen.js       <span class="c">encounters waiting for a decision</span>
+      SettingsScreen.js          <span class="c">AI model, detail check, CSV export</span>
     components/          <span class="c">buttons, cards, text boxes</span>
+    ml/                  <span class="c">runs the AI model and shell detail check</span>
     helpers/             <span class="c">photos, GPS, dates, CSV export, matching</span>
   guide/                 <span class="c">the step-by-step build guide (open index.html)</span></pre></div>
     </section>
 
     <section id="data-model">
       <h2>Data model</h2>
-      <p>Four tables. A verified identity (a confirmed observation) is kept separate from what a model suggested (a prediction), so the research can measure how often the model was right.</p>
+      <p>Seven tables. A verified identity (a confirmed observation) is kept separate from what a model suggested (a prediction), so the research can measure how often the model was right.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Table</th><th>One row per</th><th>Key columns</th></tr></thead>
         <tbody>
           <tr><td><code>turtles</code></td><td>Individual turtle</td><td><code>label</code>, <code>field_code</code>, <code>sex</code>, <code>notes</code></td></tr>
-          <tr><td><code>observations</code></td><td>Photo taken in the field</td><td><code>turtle_id</code>, <code>photo_uri</code>, <code>shell_view</code>, <code>observed_at</code>, <code>latitude</code>, <code>longitude</code>, <code>location_source</code>, <code>status</code>, <code>model_id</code></td></tr>
+          <tr><td><code>encounters</code></td><td>Visit to one turtle, with one or more photos</td><td><code>status</code>, <code>observer</code>, <code>started_at</code>, <code>saved_at</code>, <code>latitude</code>, <code>longitude</code>, <code>location_text</code>, <code>notes</code></td></tr>
+          <tr><td><code>capture_steps</code></td><td>Shell view skipped during an encounter</td><td><code>encounter_id</code>, <code>view</code>, <code>status</code>, <code>skip_reason</code></td></tr>
+          <tr><td><code>observations</code></td><td>Photo taken in the field</td><td><code>encounter_id</code>, <code>turtle_id</code>, <code>photo_uri</code>, <code>shell_view</code>, <code>observed_at</code>, <code>latitude</code>, <code>longitude</code>, <code>location_source</code>, <code>status</code>, <code>model_id</code></td></tr>
           <tr><td><code>ml_models</code></td><td>Matching method</td><td><code>name</code>, <code>version</code>, <code>method</code>, <code>is_active</code></td></tr>
           <tr><td><code>predictions</code></td><td>Candidate a model suggested</td><td><code>observation_id</code>, <code>candidate_turtle_id</code>, <code>rank</code>, <code>score</code>, <code>inference_ms</code>, <code>human_decision</code></td></tr>
+          <tr><td><code>embeddings</code></td><td>Stored result of a model for one photo</td><td>Kept so that each photo is processed only once per model</td></tr>
         </tbody>
       </table></div>
-      <p>An observation's <code>status</code> is one of <code>pending</code>, <code>confirmed</code>, <code>new_turtle</code> or <code>unresolved</code>.</p>
+      <p>An observation's <code>status</code> is one of <code>draft</code>, <code>pending</code>, <code>confirmed</code>, <code>new_turtle</code> or <code>unresolved</code>. An encounter is a <code>draft</code> until it is <code>saved</code>.</p>
     </section>
 
     <section id="matching">
@@ -203,7 +215,7 @@ npx eas build -p android   <span class="c"># builds in Expo's cloud service</spa
       <h3>Red error screen after changing a file</h3>
       <p>Read the first line of the error; it names the file and line. Undo your last change, save, and try again. If it still fails, restart with <code>npx expo start -c</code>.</p>
       <h3>GPS shows nothing</h3>
-      <p>Allow location for Expo Go in Android settings, step outside, and tap <b>Get GPS again</b>. You can always type a place name instead.</p>
+      <p>Allow location for TurtleID (or Expo Go, during development) in Android settings, then step outside and try again. You can always type a place name instead.</p>
       <h3>Other issues</h3>
       <p>Search the <a href="https://github.com/keoramets/turtleid-site/issues">GitHub issues</a>, or open a new one with your device, Android version and the exact error text.</p>
     </section>
@@ -215,7 +227,7 @@ npx eas build -p android   <span class="c"># builds in Expo's cloud service</spa
     </section>
   </article>
 
-  <aside class="docs-toc" aria-label="On this page"><h4>On this page</h4><a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#run">Run on a tablet</a><a href="#first-observation">Recording an observation</a><a href="#review">Reviewing matches</a><a href="#export">Exporting data</a><a href="#structure">Project structure</a><a href="#data-model">Data model</a><a href="#matching">Adding a matching method</a><a href="#build">Building an APK</a><a href="#commands">Command reference</a><a href="#troubleshooting">Troubleshooting</a><a href="#guide">Step-by-step build guide</a></aside>
+  <aside class="docs-toc" aria-label="On this page"><h4>On this page</h4><a href="#overview">Overview</a><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#run">Run on a tablet</a><a href="#first-observation">Recording an encounter</a><a href="#review">Reviewing matches</a><a href="#export">Exporting data</a><a href="#structure">Project structure</a><a href="#data-model">Data model</a><a href="#matching">Adding a matching method</a><a href="#build">Building an APK</a><a href="#commands">Command reference</a><a href="#troubleshooting">Troubleshooting</a><a href="#guide">Step-by-step build guide</a></aside>
 </div>
 
 </main>
