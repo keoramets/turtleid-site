@@ -105,7 +105,7 @@ npm install</code></pre></div>
         <li><b>Register new turtle</b>: give it a name or label and an optional field code, such as 107.</li>
         <li><b>Not sure, decide later</b>: the observation is kept as unresolved and appears under <b>Needs review</b> on the Home screen.</li>
       </ul>
-      <p>When a model is active, each candidate shows a similarity score. The score is not a probability that two photographs show the same individual, so shell patterns should always be compared visually.</p>
+      <p>When a model is active, each candidate shows a match score. The score is not a probability that two photographs show the same individual, so shell patterns should always be compared visually.</p>
     </section>
 
     <section id="export">
@@ -159,7 +159,7 @@ export async function findCandidates(db, observation, model) {
 
   <span class="c">// 1. Load the reference turtles and their photos or embeddings.</span>
   <span class="c">// 2. Compare them with observation.photo_uri using your method.</span>
-  <span class="c">// 3. Return the best first, with a similarity score.</span>
+  <span class="c">// 3. Return the best first, with a match score.</span>
   const candidates = [
     { turtle: { id: 4, label: 'Shelly' }, score: 0.87 },
     { turtle: { id: 9, label: 'Maple' },  score: 0.61 },

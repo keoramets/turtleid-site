@@ -72,7 +72,7 @@
     </div>
     <div class="grid grid-3">
       <div class="card"><span class="tag">Baseline</span><h3>Local feature matching</h3><p>Classical computer-vision methods such as ORB, which detect and match distinctive points between two images without a neural network.</p></div>
-      <div class="card"><span class="tag">Wildlife-specific</span><h3>MegaDescriptor</h3><p>A model trained for animal re-identification. Each photograph is converted to a numerical representation, or embedding, and compared by similarity.</p></div>
+      <div class="card"><span class="tag">Wildlife-specific</span><h3>MegaDescriptor</h3><p>A model trained for animal re-identification. Each photograph is converted to a numerical representation, or embedding, and compared by cosine similarity.</p></div>
       <div class="card"><span class="tag">General-purpose</span><h3>DINOv2 and DINOv3</h3><p>General image models, included to assess the benefit of wildlife-specific training. DINOv3 Large is the model in the current app release.</p></div>
     </div>
     <p class="small muted" style="margin-top:16px">These are candidate methods under evaluation. The final selection will depend on accuracy, license terms, model size and on-device performance.</p>
@@ -85,7 +85,7 @@
     <div class="section-head">
       <span class="eyebrow">Image matching</span>
       <h2>Comparing two shell photographs</h2>
-      <p class="lede">Local feature methods match distinctive points between two photographs. Deep-learning methods instead compare embeddings. Both approaches produce a measure of similarity between two shells.</p>
+      <p class="lede">Local feature methods match distinctive points between two photographs. Deep-learning methods instead compare embeddings, usually by cosine similarity. Both approaches produce a match score for two photographs.</p>
     </div>
     <figure class="zoomfig stack"><svg class="zf-lines" aria-hidden="true"></svg><div class="zf-grid"><div class="zf-media-wrap"><div class="zf-media"><img src="assets/img/match.jpg" alt="Two photos of the same shell, the second rotated and darker, with lines joining matching points" width="900" height="500"><span class="zf-mark" data-fx="0" style="left:20%;top:16%;width:14%;height:14%"><b>1</b></span><span class="zf-mark" data-fx="0" style="left:40%;top:12%;width:24%;height:34%"><b>2</b></span><span class="zf-mark" data-fx="0" style="left:62%;top:10%;width:34%;height:40%"><b>3</b></span></div></div><ol class="zf-notes"><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">1</span></div><div><h4>Keypoints</h4><p>ORB detects distinctive local features in the markings, such as the tip of a yellow ray.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">2</span></div><div><h4>Correspondences</h4><p>Each line joins two similar keypoints. A large number of geometrically consistent correspondences supports a match.</p></div></li><li class="zf-note" tabindex="0"><div class="zf-lens"><span class="num">3</span></div><div><h4>Transformed image</h4><p>The second image is a rotated, smaller and darker copy of the first. It demonstrates the method and is not a second encounter.</p></div></li></ol></div><figcaption><b>Fig. 4.</b> ORB feature correspondences between a photograph of an Eastern Box Turtle carapace and a transformed copy of the same photograph, shown for illustration. Photo: Anne Parker, iNaturalist (CC BY).</figcaption></figure>
   </div>
@@ -166,7 +166,7 @@
     </div>
     <div class="grid grid-3">
       <div class="card"><h3>Relation to prior work</h3><p>Photo-identification of box turtles has been studied previously, including by the USGS QTAP project. The intended contribution of this study is a controlled comparison of on-device methods.</p></div>
-      <div class="card"><h3>Interpretation of scores</h3><p>A similarity score is not a calibrated probability that two photographs show the same individual. A human observer verifies every match.</p></div>
+      <div class="card"><h3>Interpretation of scores</h3><p>A match score, such as the cosine similarity of two DINOv3 embeddings, is not a calibrated probability that two photographs show the same individual. A human observer verifies every match.</p></div>
       <div class="card"><h3>Generalizability</h3><p>Findings will apply to the dataset and devices tested, and may not extend to other populations or hardware.</p></div>
     </div>
     <div class="btn-row" style="margin-top:28px"><a class="btn btn-ghost" href="publications.html#reading">View all 22 research sources</a></div>
