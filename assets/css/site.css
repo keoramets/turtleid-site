@@ -506,3 +506,11 @@ figure.photo { margin: 0; display: grid; gap: 10px; min-width: 0; }
   .grid-2:has(> .grid-2) { grid-template-columns: 1fr; }
   .grid-2 > .photo .ph[style*="4 / 5"] { --ar: 16 / 10 !important; }
 }
+
+/* Research sources: two columns of cards under each topic */
+.refs-title { margin: 36px 0 14px; }
+.refs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.refs-grid li { align-content: start; }
+.refs-grid .why b { color: var(--ink); }
+.refs-grid a { font-size: .9rem; }
+@media (max-width: 860px) { .refs-grid { grid-template-columns: 1fr; } }
